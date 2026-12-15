@@ -145,7 +145,7 @@
             <div class="text-right">
               <div id="header-vault-label" class="text-[10px] uppercase tracking-widest text-parchment/60">All Member Vaults</div>
               <div class="text-sm font-bold text-bourbonLight flex items-center gap-1.5">
-                <span id="header-total-bottles">0</span> Bottles
+                <span id="header-total-bottles">374</span> Bottles
                 <span class="text-xs font-normal text-parchment/60">(<span id="header-unicorn-count">0</span> Unicorns)</span>
               </div>
             </div>
@@ -186,7 +186,7 @@
         <div>
           <h2 id="vault-heading" class="font-serif text-2xl font-bold text-cream">All Member Vaults</h2>
           <p class="text-sm text-parchment/80 mt-1">
-            Every member has their own personal bottle vault that anyone in the society can view — tracking <span id="vault-baseline-text" class="text-bourbonLight font-semibold">0 total bottles</span> across unicorns, barrel proofs, and daily pours.
+            Every member has their own personal bottle vault that anyone in the society can view — tracking <span id="vault-baseline-text" class="text-bourbonLight font-semibold">374 total bottles</span> across unicorns, barrel proofs, and daily pours.
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
@@ -212,7 +212,7 @@
         <div class="bg-espresso/90 border border-white/10 rounded-2xl p-4">
           <div id="stat-total-label" class="text-xs uppercase tracking-wider text-parchment/60">Total Vault Count</div>
           <div class="mt-1 flex items-baseline gap-2">
-            <span id="stat-total-vault" class="text-2xl font-bold text-cream">0</span>
+            <span id="stat-total-vault" class="text-2xl font-bold text-cream">374</span>
             <span id="stat-vault-scope" class="text-xs text-bourbonLight">All Vaults</span>
           </div>
         </div>
@@ -539,7 +539,7 @@
         <div class="mt-6 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <label class="text-xs text-parchment">Total Shelf Count:</label>
-            <input type="number" id="baseline-count-input" value="0" min="1" class="w-24 bg-charcoal border border-white/15 rounded-xl px-3 py-1.5 text-sm text-bourbonLight font-bold outline-none" onchange="updateBaselineCount(this.value)" />
+            <input type="number" id="baseline-count-input" value="374" min="1" class="w-24 bg-charcoal border border-white/15 rounded-xl px-3 py-1.5 text-sm text-bourbonLight font-bold outline-none" onchange="updateBaselineCount(this.value)" />
           </div>
           <button onclick="resetToDefaults()" class="px-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-500/30 text-red-200 text-xs font-medium transition self-start sm:self-auto">
             Reset to Initial Society Archive
@@ -867,7 +867,7 @@
     let activeLedgerFilter = 'ALL';
 
     const DEFAULT_STATE = {
-      baselineTotalCount: 0,
+      baselineTotalCount: 374,
       bottles: [
         { id: 'b-1', owner: 'Curtis', name: 'Garrison Brothers Cowboy Bourbon', distillery: 'Garrison Brothers Distillery', category: 'Bourbon Whiskey', proof: 140.2, age: '8 Years', fillLevel: 85, unicorn: true, notes: 'Hazmat Texas powerhouse. Dense molasses, espresso beans, mesquite smoke, dark cacao, and blazing brown sugar finish.' },
         { id: 'b-2', owner: 'Curtis', name: 'George T. Stagg (BTAC)', distillery: 'Buffalo Trace Distillery', category: 'Bourbon Whiskey', proof: 135.0, age: '15 Years', fillLevel: 70, unicorn: true, notes: 'Uncut and unfiltered Antique Collection icon. Dark cherry cola, pipe tobacco, seasoned leather, and endless spiced oak.' },
@@ -1054,7 +1054,7 @@
     function updateVaultStats(scopedBottles = appState.bottles) {
       const owner = getSelectedVaultOwner();
       const extraAdded = Math.max(0, appState.bottles.length - DEFAULT_STATE.bottles.length);
-      const totalSocietyCount = Number(appState.baselineTotalCount || 0) + extraAdded;
+      const totalSocietyCount = Number(appState.baselineTotalCount || 374) + extraAdded;
 
       const countForDisplay = owner === 'ALL' ? totalSocietyCount : scopedBottles.length;
       const unicornCount = scopedBottles.filter((b) => b.unicorn).length;
@@ -1080,7 +1080,7 @@
       document.getElementById('stat-cataloged-count').textContent = scopedBottles.length;
       document.getElementById('stat-unicorns').textContent = unicornCount;
       document.getElementById('stat-avg-proof').textContent = avgProof;
-      document.getElementById('baseline-count-input').value = appState.baselineTotalCount || 0;
+      document.getElementById('baseline-count-input').value = appState.baselineTotalCount || 374;
     }
 
     function renderVault() {
