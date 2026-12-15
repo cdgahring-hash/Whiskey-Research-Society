@@ -38,6 +38,7 @@
       color: #F5F5F4;
       font-family: 'Inter', sans-serif;
     }
+
     /* Custom Scrollbar for Speakeasy Aesthetic */
     ::-webkit-scrollbar {
       width: 8px;
@@ -53,6 +54,7 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #D97706;
     }
+
     /* Custom Range Sliders */
     input[type="range"] {
       -webkit-appearance: none;
@@ -76,11 +78,38 @@
       border: 2px solid #1E1916;
       box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
     }
+
+    /* Speakeasy Flair & Badges */
+    .speakeasy-panel {
+      background:
+        radial-gradient(circle at top right, rgba(217, 119, 6, 0.12), transparent 55%),
+        linear-gradient(180deg, rgba(38, 33, 28, 0.95), rgba(24, 21, 18, 0.98));
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .tasting-card-flair {
+      border: 1px solid rgba(245, 158, 11, 0.18);
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .tasting-card-flair:hover {
+      transform: translateY(-1px);
+      border-color: rgba(245, 158, 11, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .badge-gold-pour {
+      background: rgba(217, 119, 6, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .badge-blind-flight {
+      background: rgba(120, 53, 15, 0.35);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-charcoal text-cream antialiased selection:bg-amberGold selection:text-charcoal">
-
-  <!-- Toast Notification Container (Replaces alert) -->
+  <!-- Toast Notification Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Top Speakeasy Header & Navigation -->
@@ -90,7 +119,6 @@
         <!-- Brand Identity -->
         <div class="flex items-center gap-3.5">
           <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amberGold to-amber-900/80 border border-bourbonLight/40 flex items-center justify-center shadow-lg shrink-0">
-            <!-- Glencairn / Barrel Icon -->
             <svg class="w-6 h-6 text-cream" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M8 3h8l1 5c.4 2-.5 4.2-2.2 5.3L14 14v5h3v2H7v-2h3v-5l-.8-.7C7.5 12.2 6.6 10 7 8l1-5z" />
               <path stroke-linecap="round" d="M7.5 9h9" />
@@ -150,13 +178,11 @@
 
   <!-- Main Content Area -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-
     <!-- ========================================================= -->
     <!-- TAB 1: INTERACTIVE BOTTLE VAULT -->
     <!-- ========================================================= -->
     <section id="view-vault" class="space-y-6">
-      <!-- Vault Summary & Actions Banner -->
-      <div class="bg-espresso border border-amberGold/20 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="speakeasy-panel rounded-2xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
           <h2 class="font-serif text-2xl font-bold text-cream">Curtis's OnlyDrams Bottle Vault</h2>
           <p class="text-sm text-parchment/80 mt-1">
@@ -187,7 +213,7 @@
         <div class="bg-espresso/90 border border-white/10 rounded-2xl p-4">
           <div class="text-xs uppercase tracking-wider text-parchment/60">Cataloged Highlights</div>
           <div class="mt-1 flex items-baseline gap-2">
-            <span id="stat-cataloged-count" class="text-2xl font-bold text-bourbonLight">14</span>
+            <span id="stat-cataloged-count" class="text-2xl font-bold text-bourbonLight">12</span>
             <span class="text-xs text-parchment/60">Active Cards</span>
           </div>
         </div>
@@ -238,9 +264,7 @@
       </div>
 
       <!-- Bottle Grid -->
-      <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Rendered dynamically via JS -->
-      </div>
+      <div id="vault-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
 
     <!-- ========================================================= -->
@@ -249,7 +273,7 @@
     <section id="view-scorecard" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Scorecard Input Form -->
-        <div class="lg:col-span-6 bg-espresso border border-amberGold/25 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+        <div class="lg:col-span-6 speakeasy-panel rounded-2xl p-5 sm:p-6 space-y-5">
           <div class="flex items-center justify-between border-b border-white/10 pb-4">
             <div>
               <h2 class="font-serif text-2xl font-bold text-cream">Official Tasting Scorecard</h2>
@@ -291,7 +315,6 @@
                 </div>
                 <input type="range" id="slider-nose" min="0" max="20" value="18" oninput="updateLiveScore()" class="w-full" />
               </div>
-
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-cream">Palate &amp; Mouthfeel <span class="text-parchment/50">(Max 30)</span></span>
@@ -299,7 +322,6 @@
                 </div>
                 <input type="range" id="slider-palate" min="0" max="30" value="27" oninput="updateLiveScore()" class="w-full" />
               </div>
-
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-cream">Finish &amp; Lingering Warmth <span class="text-parchment/50">(Max 25)</span></span>
@@ -307,7 +329,6 @@
                 </div>
                 <input type="range" id="slider-finish" min="0" max="25" value="22" oninput="updateLiveScore()" class="w-full" />
               </div>
-
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-cream">Complexity &amp; Balance <span class="text-parchment/50">(Max 15)</span></span>
@@ -315,13 +336,24 @@
                 </div>
                 <input type="range" id="slider-complexity" min="0" max="15" value="13" oninput="updateLiveScore()" class="w-full" />
               </div>
-
               <div>
                 <div class="flex justify-between text-xs mb-1">
                   <span class="font-medium text-cream">Value &amp; Drinkability <span class="text-parchment/50">(Max 10)</span></span>
                   <span id="val-value" class="font-bold text-bourbonLight">8 / 10</span>
                 </div>
                 <input type="range" id="slider-value" min="0" max="10" value="8" oninput="updateLiveScore()" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Optional Session Tag & Pairing Note -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-parchment mb-1">Session / Night Tag (Optional)</label>
+                <input id="score-session-tag" type="text" placeholder="e.g., Poker Night, Club Pour" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-parchment mb-1">Cigar or Pairing Note (Optional)</label>
+                <input id="score-pairing-note" type="text" placeholder="e.g., Perdomo Maduro, dark chocolate" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
               </div>
             </div>
 
@@ -336,21 +368,44 @@
           </form>
         </div>
 
-        <!-- Logged Scorecards & Member Comparison -->
+        <!-- Logged Scorecards, Live Stats & Filters -->
         <div class="lg:col-span-6 space-y-4">
+          <div id="ledger-stats-bar" class="speakeasy-panel rounded-2xl p-4 space-y-3">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl bg-charcoal/80 border border-amberGold/15 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-parchment/60">Pours Logged</div>
+                <div id="stat-total-pours" class="text-xl sm:text-2xl font-bold text-bourbonLight mt-1">0</div>
+              </div>
+              <div class="rounded-xl bg-charcoal/80 border border-amberGold/15 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-parchment/60">Ledger Avg</div>
+                <div id="stat-avg-score" class="text-xl sm:text-2xl font-bold text-bourbonLight mt-1">&mdash;</div>
+              </div>
+              <div class="rounded-xl bg-charcoal/80 border border-amberGold/15 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-parchment/60">Top Pour</div>
+                <div id="stat-top-pour" class="text-xs sm:text-sm font-semibold text-cream mt-1 truncate">No pours yet</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <span class="text-xs text-parchment/60 mr-1">Filter:</span>
+              <button type="button" data-ledger-filter="ALL" class="ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-amberGold text-charcoal transition">All</button>
+              <button type="button" data-ledger-filter="90_PLUS" class="ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-parchment border border-white/15 hover:text-cream transition">90+ Points</button>
+              <button type="button" data-ledger-filter="Blind Flight" class="ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-parchment border border-white/15 hover:text-cream transition">Blind Flight</button>
+              <button type="button" data-ledger-filter="Open Pour" class="ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-parchment border border-white/15 hover:text-cream transition">Open Pour</button>
+            </div>
+          </div>
+
           <div class="bg-espresso border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h3 class="font-serif text-xl font-bold text-cream">Society Tasting Ledger</h3>
-              <p class="text-xs text-parchment/70">Compare scores across members &amp; flights</p>
+              <p class="text-xs text-parchment/70">Compare scores across members, flights &amp; pairings</p>
             </div>
             <select id="score-filter-bottle" onchange="renderScorecards()" class="bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-xs text-cream outline-none">
               <option value="ALL">All Evaluated Bottles</option>
             </select>
           </div>
 
-          <div id="scorecards-list" class="space-y-3.5">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="scorecards-list" class="space-y-3.5"></div>
         </div>
       </div>
     </section>
@@ -370,16 +425,13 @@
             <span id="member-count-badge" class="px-2.5 py-1 text-xs font-semibold rounded-full bg-amberGold/20 text-bourbonLight border border-amberGold/30">5 Members</span>
           </div>
 
-          <!-- Add Member Form -->
           <form onsubmit="addMember(event)" class="flex gap-2">
             <input type="text" id="new-member-name" required placeholder="Member name..." class="flex-1 bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
             <input type="text" id="new-member-role" placeholder="Role (e.g., Taster)" class="w-32 bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
             <button type="submit" class="px-3.5 py-2 rounded-xl bg-amberGold hover:bg-bourbonLight text-charcoal font-semibold text-sm transition shrink-0">Add</button>
           </form>
 
-          <div id="members-list" class="space-y-2.5">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="members-list" class="space-y-2.5"></div>
         </div>
 
         <!-- Upcoming Bourbon Tasting Nights & RSVPs (7 cols) -->
@@ -394,9 +446,7 @@
             </button>
           </div>
 
-          <div id="events-list" class="space-y-4">
-            <!-- Rendered dynamically -->
-          </div>
+          <div id="events-list" class="space-y-4"></div>
         </div>
       </div>
     </section>
@@ -473,7 +523,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- ========================================================= -->
@@ -540,9 +589,7 @@
   <!-- MODAL 2: BOTTLE DETAIL & FILL LEVEL INSPECTOR -->
   <!-- ========================================================= -->
   <div id="bottle-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="bottle-detail-content" class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
-      <!-- Populated dynamically -->
-    </div>
+    <div id="bottle-detail-content" class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5"></div>
   </div>
 
   <!-- ========================================================= -->
@@ -553,7 +600,7 @@
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
         <div>
           <h3 class="font-serif text-xl font-bold text-cream">Edit Scorecard</h3>
-          <p class="text-xs text-parchment/70">Update scores, format, bottle, or tasting notes</p>
+          <p class="text-xs text-parchment/70">Update scores, format, bottle, pairings, or notes</p>
         </div>
         <div class="flex items-center gap-3">
           <div id="edit-live-total-score" class="text-2xl font-serif font-bold text-bourbonLight">88<span class="text-xs text-parchment/50 font-sans">/100</span></div>
@@ -563,7 +610,6 @@
 
       <form id="edit-scorecard-form" onsubmit="saveEditedScorecard(event)" class="space-y-3.5">
         <input type="hidden" id="edit-sc-id" />
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-parchment mb-1">Taster / Member</label>
@@ -591,7 +637,6 @@
             </div>
             <input type="range" id="edit-slider-nose" min="0" max="20" value="0" oninput="updateEditLiveScore()" class="w-full" />
           </div>
-
           <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-medium text-cream">Palate &amp; Mouthfeel <span class="text-parchment/50">(Max 30)</span></span>
@@ -599,7 +644,6 @@
             </div>
             <input type="range" id="edit-slider-palate" min="0" max="30" value="0" oninput="updateEditLiveScore()" class="w-full" />
           </div>
-
           <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-medium text-cream">Finish &amp; Lingering Warmth <span class="text-parchment/50">(Max 25)</span></span>
@@ -607,7 +651,6 @@
             </div>
             <input type="range" id="edit-slider-finish" min="0" max="25" value="0" oninput="updateEditLiveScore()" class="w-full" />
           </div>
-
           <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-medium text-cream">Complexity &amp; Balance <span class="text-parchment/50">(Max 15)</span></span>
@@ -615,13 +658,23 @@
             </div>
             <input type="range" id="edit-slider-complexity" min="0" max="15" value="0" oninput="updateEditLiveScore()" class="w-full" />
           </div>
-
           <div>
             <div class="flex justify-between text-xs mb-1">
               <span class="font-medium text-cream">Value &amp; Drinkability <span class="text-parchment/50">(Max 10)</span></span>
               <span id="edit-val-value" class="font-bold text-bourbonLight">0 / 10</span>
             </div>
             <input type="range" id="edit-slider-value" min="0" max="10" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-parchment mb-1">Session / Night Tag (Optional)</label>
+            <input id="edit-sc-session-tag" type="text" placeholder="e.g., Poker Night, Club Pour" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
+          </div>
+          <div>
+            <label class="block text-xs text-parchment mb-1">Cigar or Pairing Note (Optional)</label>
+            <input id="edit-sc-pairing-note" type="text" placeholder="e.g., Perdomo Maduro, dark chocolate" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
           </div>
         </div>
 
@@ -637,7 +690,6 @@
       </form>
     </div>
   </div>
-
 
   <!-- ========================================================= -->
   <!-- MODAL 3: SCHEDULE NEW TASTING EVENT -->
@@ -680,190 +732,28 @@
   <!-- ========================================================= -->
   <script>
     const STORAGE_KEY = 'wrs_barrel_room_v1';
+    let activeLedgerFilter = 'ALL';
 
-    // Default Seed Data reflecting Curtis's 374-Bottle OnlyDrams Vault
     const DEFAULT_STATE = {
       baselineTotalCount: 374,
       bottles: [
-        {
-          id: 'b-1',
-          name: 'Garrison Brothers Cowboy Bourbon',
-          distillery: 'Garrison Brothers Distillery',
-          category: 'Texas Straight Bourbon',
-          proof: 140.2,
-          age: '8 Years',
-          fillLevel: 85,
-          unicorn: true,
-          notes: 'Hazmat Texas powerhouse. Dense molasses, espresso beans, mesquite smoke, dark cacao, and blazing brown sugar finish.'
-        },
-        {
-          id: 'b-2',
-          name: 'George T. Stagg (BTAC)',
-          distillery: 'Buffalo Trace Distillery',
-          category: 'Barrel Proof Bourbon',
-          proof: 135.0,
-          age: '15 Years',
-          fillLevel: 70,
-          unicorn: true,
-          notes: 'Uncut and unfiltered Antique Collection icon. Dark cherry cola, pipe tobacco, seasoned leather, and endless spiced oak.'
-        },
-        {
-          id: 'b-3',
-          name: 'Pappy Van Winkle Family Reserve 15 Year',
-          distillery: 'Old Rip Van Winkle / Buffalo Trace',
-          category: 'Wheated Bourbon',
-          proof: 107.0,
-          age: '15 Years',
-          fillLevel: 65,
-          unicorn: true,
-          notes: 'Velvety wheated masterpiece. Caramelized figs, vanilla bean custard, antique oak, and zero harshness.'
-        },
-        {
-          id: 'b-4',
-          name: "Blanton's Single Barrel",
-          distillery: 'Buffalo Trace Distillery',
-          category: 'Kentucky Straight Bourbon',
-          proof: 93.0,
-          age: 'NAS (6-8 Yrs)',
-          fillLevel: 90,
-          unicorn: false,
-          notes: 'Classic Mashbill #2 balance. Honeyed citrus peel, nutmeg, burnt caramel, and crisp vanilla.'
-        },
-        {
-          id: 'b-5',
-          name: 'Wild Turkey 101 12-Year Distiller’s Reserve',
-          distillery: 'Wild Turkey Distilling Co.',
-          category: 'Kentucky Straight Bourbon',
-          proof: 101.0,
-          age: '12 Years',
-          fillLevel: 80,
-          unicorn: true,
-          notes: 'Export gem packed with dusty Turkey funk, baking spices, roasted pecans, and rich caramelized oak.'
-        },
-        {
-          id: 'b-6',
-          name: 'Colonel E.H. Taylor Barrel Proof',
-          distillery: 'Buffalo Trace Distillery',
-          category: 'Barrel Proof Bourbon',
-          proof: 129.0,
-          age: 'NAS',
-          fillLevel: 75,
-          unicorn: true,
-          notes: 'Bold butterscotch, dried apricot, toasted rye spice, and deep charred barrel sweetness.'
-        },
-        {
-          id: 'b-7',
-          name: 'Weller Full Proof',
-          distillery: 'Buffalo Trace Distillery',
-          category: 'Wheated Bourbon',
-          proof: 114.0,
-          age: 'NAS',
-          fillLevel: 85,
-          unicorn: true,
-          notes: 'Non-chill filtered wheated bourbon. Dark berries, vanilla frosting, crème brûlée, and warm oak.'
-        },
-        {
-          id: 'b-8',
-          name: "Russell's Reserve 13 Year",
-          distillery: 'Wild Turkey Distilling Co.',
-          category: 'Barrel Proof Bourbon',
-          proof: 114.8,
-          age: '13 Years',
-          fillLevel: 60,
-          unicorn: true,
-          notes: 'Eddie Russell benchmark. Black cherry, cinnamon bark, toasted marshmallow, and rich leather.'
-        },
-        {
-          id: 'b-9',
-          name: "Michter's 10 Year Single Barrel Bourbon",
-          distillery: "Michter's Distillery",
-          category: 'Kentucky Straight Bourbon',
-          proof: 94.4,
-          age: '10 Years',
-          fillLevel: 95,
-          unicorn: true,
-          notes: 'Drinks far richer than its proof. Maple syrup, roasted chestnuts, orange marmalade, and char.'
-        },
-        {
-          id: 'b-10',
-          name: 'Elijah Craig Barrel Proof (Batch C923)',
-          distillery: 'Heaven Hill Distillery',
-          category: 'Barrel Proof Bourbon',
-          proof: 133.0,
-          age: '13 Years, 7 Months',
-          fillLevel: 80,
-          unicorn: false,
-          notes: 'Legendary 13+ year Heaven Hill batch. Viscous dark fudge, caramelized brown sugar, and sweet tobacco.'
-        },
-        {
-          id: 'b-11',
-          name: 'Old Forester 1920 Prohibition Style',
-          distillery: 'Old Forester Distilling Co.',
-          category: 'Kentucky Straight Bourbon',
-          proof: 115.0,
-          age: 'NAS',
-          fillLevel: 90,
-          unicorn: false,
-          notes: 'Reliable shelf staple. Chocolate-covered cherries, graham cracker, and lively spice.'
-        },
-        {
-          id: 'b-12',
-          name: 'Rare Breed Barrel Proof',
-          distillery: 'Wild Turkey Distilling Co.',
-          category: 'Barrel Proof Bourbon',
-          proof: 116.8,
-          age: '6, 8 & 12 Yr Blend',
-          fillLevel: 100,
-          unicorn: false,
-          notes: 'Unbeatable daily barrel proof value. Sweet corn, orange zest, peppercorn, and toasted vanilla.'
-        }
+        { id: 'b-1', name: 'Garrison Brothers Cowboy Bourbon', distillery: 'Garrison Brothers Distillery', category: 'Texas Straight Bourbon', proof: 140.2, age: '8 Years', fillLevel: 85, unicorn: true, notes: 'Hazmat Texas powerhouse. Dense molasses, espresso beans, mesquite smoke, dark cacao, and blazing brown sugar finish.' },
+        { id: 'b-2', name: 'George T. Stagg (BTAC)', distillery: 'Buffalo Trace Distillery', category: 'Barrel Proof Bourbon', proof: 135.0, age: '15 Years', fillLevel: 70, unicorn: true, notes: 'Uncut and unfiltered Antique Collection icon. Dark cherry cola, pipe tobacco, seasoned leather, and endless spiced oak.' },
+        { id: 'b-3', name: 'Pappy Van Winkle Family Reserve 15 Year', distillery: 'Old Rip Van Winkle / Buffalo Trace', category: 'Wheated Bourbon', proof: 107.0, age: '15 Years', fillLevel: 65, unicorn: true, notes: 'Velvety wheated masterpiece. Caramelized figs, vanilla bean custard, antique oak, and zero harshness.' },
+        { id: 'b-4', name: "Blanton's Single Barrel", distillery: 'Buffalo Trace Distillery', category: 'Kentucky Straight Bourbon', proof: 93.0, age: 'NAS (6-8 Yrs)', fillLevel: 90, unicorn: false, notes: 'Classic Mashbill #2 balance. Honeyed citrus peel, nutmeg, burnt caramel, and crisp vanilla.' },
+        { id: 'b-5', name: 'Wild Turkey 101 12-Year Distiller’s Reserve', distillery: 'Wild Turkey Distilling Co.', category: 'Kentucky Straight Bourbon', proof: 101.0, age: '12 Years', fillLevel: 80, unicorn: true, notes: 'Export gem packed with dusty Turkey funk, baking spices, roasted pecans, and rich caramelized oak.' },
+        { id: 'b-6', name: 'Colonel E.H. Taylor Barrel Proof', distillery: 'Buffalo Trace Distillery', category: 'Barrel Proof Bourbon', proof: 129.0, age: 'NAS', fillLevel: 75, unicorn: true, notes: 'Bold butterscotch, dried apricot, toasted rye spice, and deep charred barrel sweetness.' },
+        { id: 'b-7', name: 'Weller Full Proof', distillery: 'Buffalo Trace Distillery', category: 'Wheated Bourbon', proof: 114.0, age: 'NAS', fillLevel: 85, unicorn: true, notes: 'Non-chill filtered wheated bourbon. Dark berries, vanilla frosting, crème brûlée, and warm oak.' },
+        { id: 'b-8', name: "Russell's Reserve 13 Year", distillery: 'Wild Turkey Distilling Co.', category: 'Barrel Proof Bourbon', proof: 114.8, age: '13 Years', fillLevel: 60, unicorn: true, notes: 'Eddie Russell benchmark. Black cherry, cinnamon bark, toasted marshmallow, and rich leather.' },
+        { id: 'b-9', name: "Michter's 10 Year Single Barrel Bourbon", distillery: "Michter's Distillery", category: 'Kentucky Straight Bourbon', proof: 94.4, age: '10 Years', fillLevel: 95, unicorn: true, notes: 'Drinks far richer than its proof. Maple syrup, roasted chestnuts, orange marmalade, and char.' },
+        { id: 'b-10', name: 'Elijah Craig Barrel Proof (Batch C923)', distillery: 'Heaven Hill Distillery', category: 'Barrel Proof Bourbon', proof: 133.0, age: '13 Years, 7 Months', fillLevel: 80, unicorn: false, notes: 'Legendary 13+ year Heaven Hill batch. Viscous dark fudge, caramelized brown sugar, and sweet tobacco.' },
+        { id: 'b-11', name: 'Old Forester 1920 Prohibition Style', distillery: 'Old Forester Distilling Co.', category: 'Kentucky Straight Bourbon', proof: 115.0, age: 'NAS', fillLevel: 90, unicorn: false, notes: 'Reliable shelf staple. Chocolate-covered cherries, graham cracker, and lively spice.' },
+        { id: 'b-12', name: 'Rare Breed Barrel Proof', distillery: 'Wild Turkey Distilling Co.', category: 'Barrel Proof Bourbon', proof: 116.8, age: '6, 8 & 12 Yr Blend', fillLevel: 100, unicorn: false, notes: 'Unbeatable daily barrel proof value. Sweet corn, orange zest, peppercorn, and toasted vanilla.' }
       ],
       scores: [
-        {
-          id: 'sc-1',
-          member: 'Curtis',
-          bottleId: 'b-1',
-          bottleName: 'Garrison Brothers Cowboy Bourbon',
-          mode: 'Blind Flight',
-          nose: 19,
-          palate: 29,
-          finish: 24,
-          complexity: 14,
-          value: 8,
-          total: 94,
-          notes: 'Unmistakable Texas richness. Coats the glass like motor oil—dark espresso, burnt brown sugar, and mesquite char.',
-          date: 'Dec 10, 2026'
-        },
-        {
-          id: 'sc-2',
-          member: 'Curtis',
-          bottleId: 'b-2',
-          bottleName: 'George T. Stagg (BTAC)',
-          mode: 'Open Pour',
-          nose: 20,
-          palate: 29,
-          finish: 24,
-          complexity: 15,
-          value: 9,
-          total: 97,
-          notes: 'Benchmark high-proof bourbon. Deep black cherry, leather, and sweet oak with a finish that lasts ten minutes.',
-          date: 'Dec 04, 2026'
-        },
-        {
-          id: 'sc-3',
-          member: 'Marcus Vance',
-          bottleId: 'b-8',
-          bottleName: "Russell's Reserve 13 Year",
-          mode: 'Blind Flight',
-          nose: 18,
-          palate: 28,
-          finish: 23,
-          complexity: 14,
-          value: 9,
-          total: 92,
-          notes: 'Guessed Wild Turkey immediately on the nose. Balanced oak and dark fruit without ever feeling over-oaked.',
-          date: 'Dec 10, 2026'
-        }
+        { id: 'sc-1', member: 'Curtis', bottleId: 'b-1', bottleName: 'Garrison Brothers Cowboy Bourbon', mode: 'Blind Flight', nose: 19, palate: 29, finish: 24, complexity: 14, value: 8, total: 94, sessionTag: 'Blind Flight', pairingNote: 'Perdomo Reserve 10th Anniversary Maduro', notes: 'Unmistakable Texas richness. Coats the glass like motor oil—dark espresso, burnt brown sugar, and mesquite char.', date: 'Dec 10, 2026' },
+        { id: 'sc-2', member: 'Curtis', bottleId: 'b-2', bottleName: 'George T. Stagg (BTAC)', mode: 'Open Pour', nose: 20, palate: 29, finish: 24, complexity: 15, value: 9, total: 97, sessionTag: 'Barrel Room Pour', pairingNote: 'Dark 85% cacao square', notes: 'Benchmark high-proof bourbon. Deep black cherry, leather, and sweet oak with a finish that lasts ten minutes.', date: 'Dec 04, 2026' },
+        { id: 'sc-3', member: 'Marcus Vance', bottleId: 'b-8', bottleName: "Russell's Reserve 13 Year", mode: 'Blind Flight', nose: 18, palate: 28, finish: 23, complexity: 14, value: 9, total: 92, sessionTag: 'Blind Flight', pairingNote: 'La Aroma de Cuba Mi Amor', notes: 'Guessed Wild Turkey immediately on the nose. Balanced oak and dark fruit without ever feeling over-oaked.', date: 'Dec 10, 2026' }
       ],
       members: [
         { id: 'm-1', name: 'Curtis', role: 'Founder & Contributor', poursLogged: 42 },
@@ -912,7 +802,14 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.bottles)) {
-            return parsed;
+            return {
+              ...DEFAULT_STATE,
+              ...parsed,
+              bottles: parsed.bottles,
+              scores: Array.isArray(parsed.scores) ? parsed.scores : DEFAULT_STATE.scores,
+              members: Array.isArray(parsed.members) ? parsed.members : DEFAULT_STATE.members,
+              events: Array.isArray(parsed.events) ? parsed.events : DEFAULT_STATE.events,
+            };
           }
         }
       } catch (err) {
@@ -929,13 +826,10 @@
       }
     }
 
-    // Toast Feedback Helper (No alert())
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      const accent = type === 'error'
-        ? 'border-red-500/50 bg-red-950/95 text-red-100'
-        : 'border-amberGold/50 bg-espresso/95 text-cream';
+      const accent = type === 'error' ? 'border-red-500/50 bg-red-950/95 text-red-100' : 'border-amberGold/50 bg-espresso/95 text-cream';
       toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${accent} shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300`;
       toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-bourbonLight'}"></span><span>${escapeHTML(message)}</span>`;
       container.appendChild(toast);
@@ -1017,15 +911,12 @@
           b.distillery.toLowerCase().includes(query) ||
           b.category.toLowerCase().includes(query) ||
           (b.notes && b.notes.toLowerCase().includes(query));
-
         const matchesCategory = category === 'ALL' || b.category === category;
-
         let matchesProof = true;
         if (proofFilter === 'UNICORN') matchesProof = Boolean(b.unicorn);
         else if (proofFilter === 'HAZMAT') matchesProof = Number(b.proof) >= 130;
         else if (proofFilter === 'BARREL') matchesProof = Number(b.proof) >= 115;
         else if (proofFilter === 'UNDER115') matchesProof = Number(b.proof) < 115;
-
         return matchesQuery && matchesCategory && matchesProof;
       });
 
@@ -1056,28 +947,24 @@
         const isHazmat = Number(b.proof) >= 130;
         const fill = Math.max(0, Math.min(100, Number(b.fillLevel ?? 100)));
         const avgScore = getBottleAverageScore(b.id);
-
         return `
-          <article onclick="openBottleDetail('${b.id}')" class="group bg-espresso hover:bg-walnut/90 border ${b.unicorn ? 'border-amberGold/40' : 'border-white/10'} hover:border-bourbonLight/60 rounded-2xl p-5 transition-all cursor-pointer shadow-lg flex flex-col justify-between">
+          <article onclick="openBottleDetail('${b.id}')" class="group tasting-card-flair bg-espresso hover:bg-walnut/90 border ${b.unicorn ? 'border-amberGold/40' : 'border-white/10'} hover:border-bourbonLight/60 rounded-2xl p-5 cursor-pointer flex flex-col justify-between">
             <div>
-              <!-- Top Badges -->
               <div class="flex items-center justify-between gap-2 mb-3">
                 <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-charcoal text-parchment border border-white/10 truncate">
                   ${escapeHTML(b.category)}
                 </span>
                 <div class="flex items-center gap-1.5 shrink-0">
-                  ${b.unicorn ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amberGold/20 text-bourbonLight border border-amberGold/40">Unicorn</span>' : ''}
+                  ${b.unicorn ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full badge-gold-pour">Unicorn</span>' : ''}
                   ${isHazmat ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-950 text-red-300 border border-red-500/40">Hazmat</span>' : ''}
                 </div>
               </div>
 
-              <!-- Title & Distillery -->
               <h3 class="font-serif text-lg font-bold text-cream group-hover:text-bourbonLight transition leading-snug">
                 ${escapeHTML(b.name)}
               </h3>
               <p class="text-xs text-parchment/70 mt-0.5">${escapeHTML(b.distillery)}</p>
 
-              <!-- Proof & Age Pills -->
               <div class="flex items-center gap-3 mt-3.5 text-xs">
                 <div class="px-2.5 py-1 rounded-lg bg-charcoal/90 border border-white/10">
                   <span class="text-parchment/60">Proof:</span>
@@ -1094,13 +981,11 @@
                 ` : ''}
               </div>
 
-              <!-- Tasting Notes Preview -->
               <p class="text-xs text-parchment/80 mt-3.5 line-clamp-2 leading-relaxed">
                 ${escapeHTML(b.notes || 'Click to inspect bottle details and log tasting notes.')}
               </p>
             </div>
 
-            <!-- Fill Level Indicator Bar -->
             <div class="mt-4 pt-3 border-t border-white/10">
               <div class="flex justify-between text-[11px] mb-1">
                 <span class="text-parchment/60">Bottle Fill Level</span>
@@ -1129,7 +1014,6 @@
     function closeAddBottleModal() {
       document.getElementById('add-bottle-modal').classList.add('hidden');
     }
-
     function saveNewBottle(e) {
       e.preventDefault();
       const newBottle = {
@@ -1155,7 +1039,6 @@
     function openBottleDetail(bottleId) {
       const bottle = appState.bottles.find((b) => b.id === bottleId);
       if (!bottle) return;
-
       const scores = appState.scores.filter((s) => s.bottleId === bottle.id);
       const modal = document.getElementById('bottle-detail-modal');
       const content = document.getElementById('bottle-detail-content');
@@ -1165,7 +1048,7 @@
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="text-xs px-2.5 py-0.5 rounded-full bg-charcoal text-parchment border border-white/10">${escapeHTML(bottle.category)}</span>
-              ${bottle.unicorn ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amberGold/20 text-bourbonLight border border-amberGold/40">Unicorn</span>' : ''}
+              ${bottle.unicorn ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full badge-gold-pour">Unicorn</span>' : ''}
             </div>
             <h3 class="font-serif text-2xl font-bold text-cream">${escapeHTML(bottle.name)}</h3>
             <p class="text-xs text-parchment/75">${escapeHTML(bottle.distillery)}</p>
@@ -1188,7 +1071,6 @@
           </div>
         </div>
 
-        <!-- Interactive Fill Level Adjuster -->
         <div class="bg-charcoal/80 rounded-xl p-4 border border-white/10 space-y-2">
           <div class="flex justify-between text-xs">
             <span class="font-medium text-cream">Adjust Remaining Fill Level</span>
@@ -1197,7 +1079,6 @@
           <input type="range" min="0" max="100" value="${bottle.fillLevel}" oninput="updateBottleFill('${bottle.id}', this.value)" class="w-full" />
         </div>
 
-        <!-- Editable Tasting Notes -->
         <div>
           <div class="flex items-center justify-between mb-1">
             <label for="detail-notes-textarea" class="block text-xs font-medium text-parchment">Vault Tasting Notes</label>
@@ -1232,7 +1113,6 @@
           </div>
         </div>
       `;
-
       modal.classList.remove('hidden');
     }
 
@@ -1265,6 +1145,94 @@
       updateBottleNotes(bottleId, textarea.value);
     }
 
+    function deleteBottle(bottleId) {
+      appState.bottles = appState.bottles.filter((b) => b.id !== bottleId);
+      saveState();
+      closeBottleDetail();
+      renderVault();
+      showToast('Bottle removed from catalog.');
+    }
+
+    function scoreThisBottle(bottleId) {
+      closeBottleDetail();
+      switchTab('scorecard');
+      document.getElementById('score-bottle').value = bottleId;
+    }
+
+    // =========================================================
+    // TASTING SCORECARD LOGIC, STATS, FILTERS & PAIRINGS
+    // =========================================================
+    function getNumericScore(sc) {
+      const num = Number(sc?.total);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function renderLedgerStats() {
+      const scores = Array.isArray(appState.scores) ? appState.scores : [];
+      const totalEl = document.getElementById('stat-total-pours');
+      const avgEl = document.getElementById('stat-avg-score');
+      const topEl = document.getElementById('stat-top-pour');
+      if (!totalEl || !avgEl || !topEl) return;
+
+      totalEl.textContent = String(scores.length);
+
+      const numericEntries = scores
+        .map((sc) => ({ sc, pts: getNumericScore(sc) }))
+        .filter((entry) => entry.pts !== null);
+
+      if (!numericEntries.length) {
+        avgEl.textContent = '—';
+        topEl.textContent = 'No pours yet';
+        return;
+      }
+
+      const sum = numericEntries.reduce((acc, entry) => acc + entry.pts, 0);
+      avgEl.textContent = (sum / numericEntries.length).toFixed(1);
+
+      numericEntries.sort((a, b) => b.pts - a.pts);
+      const best = numericEntries[0];
+      const label = best.sc.bottleName || best.sc.member || 'Entry';
+      topEl.textContent = `${label} (${best.pts} pts)`;
+    }
+
+    function renderScorecardFlairBadges(sc) {
+      const tags = [];
+      const pts = getNumericScore(sc);
+      const mode = sc.mode || 'Open Pour';
+      const sessionTag = (sc.sessionTag || '').trim();
+      const pairingNote = (sc.pairingNote || '').trim();
+
+      if (mode === 'Blind Flight') {
+        tags.push(`<span class="badge-blind-flight px-2 py-0.5 rounded-full text-[11px] font-medium">Blind Flight</span>`);
+      }
+      if (pts !== null && pts >= 90) {
+        tags.push(`<span class="badge-gold-pour px-2 py-0.5 rounded-full text-[11px] font-semibold">${pts}+ Pour</span>`);
+      }
+      if (sessionTag) {
+        tags.push(`<span class="px-2 py-0.5 rounded-full text-[11px] bg-charcoal text-bourbonLight border border-amberGold/25">${escapeHTML(sessionTag)}</span>`);
+      }
+      if (pairingNote) {
+        tags.push(`<span class="px-2 py-0.5 rounded-full text-[11px] bg-charcoal text-parchment border border-white/10">Pairing: ${escapeHTML(pairingNote)}</span>`);
+      }
+
+      return tags.length ? `<div class="flex flex-wrap gap-1.5">${tags.join('')}</div>` : '';
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.ledger-filter-btn');
+      if (!btn) return;
+      activeLedgerFilter = btn.dataset.ledgerFilter || 'ALL';
+
+      document.querySelectorAll('.ledger-filter-btn').forEach((el) => {
+        const isActive = el === btn;
+        el.className = isActive
+          ? 'ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-amberGold text-charcoal transition'
+          : 'ledger-filter-btn px-3 py-1 rounded-full text-xs font-medium bg-charcoal text-parchment border border-white/15 hover:text-cream transition';
+      });
+
+      renderScorecards();
+    });
+
     function openEditScorecardModal(scorecardId) {
       const sc = appState.scores.find((item) => item.id === scorecardId);
       if (!sc) return;
@@ -1292,6 +1260,8 @@
       document.getElementById('edit-slider-finish').value = Number(sc.finish ?? 0);
       document.getElementById('edit-slider-complexity').value = Number(sc.complexity ?? 0);
       document.getElementById('edit-slider-value').value = Number(sc.value ?? 0);
+      document.getElementById('edit-sc-session-tag').value = sc.sessionTag || '';
+      document.getElementById('edit-sc-pairing-note').value = sc.pairingNote || '';
       document.getElementById('edit-sc-notes').value = sc.notes || '';
 
       updateEditLiveScore();
@@ -1349,6 +1319,8 @@
         complexity,
         value,
         total,
+        sessionTag: (document.getElementById('edit-sc-session-tag').value || '').trim(),
+        pairingNote: (document.getElementById('edit-sc-pairing-note').value || '').trim(),
         notes: document.getElementById('edit-sc-notes').value.trim(),
         editedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
       };
@@ -1360,23 +1332,6 @@
       showToast(`Updated scorecard for ${bottleName} (${total}/100).`);
     }
 
-    function deleteBottle(bottleId) {
-      appState.bottles = appState.bottles.filter((b) => b.id !== bottleId);
-      saveState();
-      closeBottleDetail();
-      renderVault();
-      showToast('Bottle removed from catalog.');
-    }
-
-    function scoreThisBottle(bottleId) {
-      closeBottleDetail();
-      switchTab('scorecard');
-      document.getElementById('score-bottle').value = bottleId;
-    }
-
-    // =========================================================
-    // TASTING SCORECARD LOGIC
-    // =========================================================
     function setTastingMode(mode) {
       document.getElementById('score-mode').value = mode;
       const openBtn = document.getElementById('mode-open-btn');
@@ -1415,13 +1370,14 @@
 
       const bottleSel = document.getElementById('score-bottle');
       const filterSel = document.getElementById('score-filter-bottle');
-
+      const previousFilter = filterSel.value || 'ALL';
       const bottleOptions = appState.bottles
         .map((b) => `<option value="${b.id}">${escapeHTML(b.name)} (${Number(b.proof).toFixed(1)} pf)</option>`)
         .join('');
 
       bottleSel.innerHTML = `<option value="blind-mystery">Mystery Blind Pour (Unrevealed)</option>` + bottleOptions;
       filterSel.innerHTML = `<option value="ALL">All Evaluated Bottles</option>` + bottleOptions;
+      filterSel.value = Array.from(filterSel.options).some((opt) => opt.value === previousFilter) ? previousFilter : 'ALL';
     }
 
     function saveScorecard(e) {
@@ -1438,8 +1394,9 @@
       const complexity = Number(document.getElementById('slider-complexity').value);
       const value = Number(document.getElementById('slider-value').value);
       const total = nose + palate + finish + complexity + value;
+      const sessionTag = (document.getElementById('score-session-tag').value || '').trim();
+      const pairingNote = (document.getElementById('score-pairing-note').value || '').trim();
       const notes = document.getElementById('score-notes').value.trim();
-
       const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
 
       appState.scores.unshift({
@@ -1454,6 +1411,8 @@
         complexity,
         value,
         total,
+        sessionTag,
+        pairingNote,
         notes,
         date: today
       });
@@ -1464,27 +1423,39 @@
       saveState();
       renderScorecards();
       renderVault();
+      document.getElementById('score-session-tag').value = '';
+      document.getElementById('score-pairing-note').value = '';
       document.getElementById('score-notes').value = '';
       showToast(`Saved ${total}/100 scorecard for ${bottleName}.`);
     }
 
     function renderScorecards() {
+      renderLedgerStats();
       const filterBottle = document.getElementById('score-filter-bottle').value;
       const list = document.getElementById('scorecards-list');
 
-      const filtered = appState.scores.filter((s) => filterBottle === 'ALL' || s.bottleId === filterBottle);
+      const filtered = appState.scores.filter((s) => {
+        const matchesBottle = filterBottle === 'ALL' || s.bottleId === filterBottle;
+        const pts = getNumericScore(s);
+        let matchesQuick = true;
+        if (activeLedgerFilter === '90_PLUS') matchesQuick = pts !== null && pts >= 90;
+        else if (activeLedgerFilter === 'Blind Flight' || activeLedgerFilter === 'Open Pour') {
+          matchesQuick = (s.mode || 'Open Pour') === activeLedgerFilter;
+        }
+        return matchesBottle && matchesQuick;
+      });
 
       if (!filtered.length) {
         list.innerHTML = `
           <div class="bg-espresso border border-white/10 rounded-2xl p-8 text-center text-sm text-parchment/70">
-            No scorecards logged for this selection yet.
+            No scorecards match your active bottle or quick filter.
           </div>
         `;
         return;
       }
 
       list.innerHTML = filtered.map((s) => `
-        <div class="bg-espresso border border-white/10 rounded-2xl p-4 sm:p-5 shadow-md space-y-3">
+        <div class="tasting-card-flair bg-espresso rounded-2xl p-4 sm:p-5 shadow-md space-y-3">
           <div class="flex items-start justify-between gap-3">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
@@ -1505,7 +1476,8 @@
             </div>
           </div>
 
-          <!-- Sub-score Breakdown Pills -->
+          ${renderScorecardFlairBadges(s)}
+
           <div class="grid grid-cols-5 gap-1.5 text-center text-[11px]">
             <div class="bg-charcoal rounded-lg py-1.5 border border-white/5">
               <div class="text-parchment/50">Nose</div>
@@ -1542,7 +1514,6 @@
     function renderMembers() {
       document.getElementById('member-count-badge').textContent = `${appState.members.length} Members`;
       const container = document.getElementById('members-list');
-
       container.innerHTML = appState.members.map((m) => `
         <div class="bg-charcoal/90 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
@@ -1572,14 +1543,7 @@
       const role = roleInput.value.trim() || 'Society Member';
       if (!name) return;
 
-      appState.members.push({
-        id: 'm-' + Date.now(),
-        name,
-        role,
-        poursLogged: 0
-      });
-
-      // Initialize RSVP slot on active events
+      appState.members.push({ id: 'm-' + Date.now(), name, role, poursLogged: 0 });
       appState.events.forEach((ev) => {
         if (!ev.rsvps[name]) {
           ev.rsvps[name] = { status: 'Maybe', bottle: 'TBD' };
@@ -1608,7 +1572,6 @@
 
       container.innerHTML = appState.events.map((ev) => {
         const goingCount = appState.members.filter((m) => ev.rsvps[m.name]?.status === 'Going').length;
-
         return `
           <div class="bg-espresso border border-white/10 rounded-2xl p-5 shadow-lg space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 border-b border-white/10 pb-3.5">
@@ -1622,7 +1585,6 @@
               </span>
             </div>
 
-            <!-- Member RSVP & Bottle Bring Table -->
             <div class="space-y-2">
               ${appState.members.map((m) => {
                 const entry = ev.rsvps[m.name] || { status: 'Maybe', bottle: 'TBD' };
@@ -1630,7 +1592,6 @@
                   <div class="bg-charcoal/85 border border-white/5 rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                     <div class="text-xs font-semibold text-cream min-w-[120px]">${escapeHTML(m.name)}</div>
 
-                    <!-- RSVP Toggle Buttons -->
                     <div class="flex items-center gap-1">
                       ${['Going', 'Maybe', 'Out'].map((status) => {
                         const active = entry.status === status;
@@ -1646,7 +1607,6 @@
                       }).join('')}
                     </div>
 
-                    <!-- Bottle Bring Assignment -->
                     <select onchange="setEventBottle('${ev.id}', '${escapeHTML(m.name)}', this.value)" class="bg-espresso border border-white/15 rounded-lg px-2.5 py-1 text-xs text-parchment outline-none focus:border-bourbonLight max-w-full sm:max-w-[210px]">
                       ${bottleNames.map((bn) => `<option value="${escapeHTML(bn)}" ${entry.bottle === bn ? 'selected' : ''}>Bottle: ${escapeHTML(bn)}</option>`).join('')}
                     </select>
@@ -1741,12 +1701,14 @@
     }
 
     function exportScoresCSV() {
-      const headers = ['Date', 'Member', 'Bottle', 'Mode', 'Nose', 'Palate', 'Finish', 'Complexity', 'Value', 'Total', 'Notes'];
+      const headers = ['Date', 'Member', 'Bottle', 'Mode', 'SessionTag', 'PairingNote', 'Nose', 'Palate', 'Finish', 'Complexity', 'Value', 'Total', 'Notes'];
       const rows = appState.scores.map((s) => [
         csvSafe(s.date),
         csvSafe(s.member),
         csvSafe(s.bottleName),
         csvSafe(s.mode),
+        csvSafe(s.sessionTag || ''),
+        csvSafe(s.pairingNote || ''),
         s.nose,
         s.palate,
         s.finish,
@@ -1779,7 +1741,6 @@
     function handleOnlyDramsImport(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       const reader = new FileReader();
       reader.onload = function (e) {
         const text = e.target.result;
@@ -1787,15 +1748,14 @@
           if (file.name.endsWith('.json')) {
             const parsed = JSON.parse(text);
             if (parsed.bottles && Array.isArray(parsed.bottles)) {
-              appState = {
-                ...DEFAULT_STATE,
-                ...parsed
-              };
+              appState = { ...DEFAULT_STATE, ...parsed };
               saveState();
               renderVault();
+              renderScorecards();
+              renderMembers();
+              renderEvents();
               showToast(`Restored archive with ${appState.bottles.length} cataloged bottles.`);
             } else if (Array.isArray(parsed)) {
-              // Array of bottle objects from OnlyDrams JSON
               const imported = parsed.map((item, idx) => ({
                 id: 'imp-' + Date.now() + '-' + idx,
                 name: item.name || item.Bottle || item.title || 'Imported Bottle',
@@ -1814,11 +1774,9 @@
               showToast(`Imported ${imported.length} bottles from JSON.`);
             }
           } else {
-            // Parse CSV (Supports OnlyDrams CSV columns)
             const lines = text.split(/\r?\n/).filter((l) => l.trim());
             if (lines.length < 2) throw new Error('CSV appears empty');
             const headers = parseCSVLine(lines[0]).map((h) => h.toLowerCase());
-
             const importedBottles = [];
             for (let i = 1; i < lines.length; i++) {
               const cols = parseCSVLine(lines[i]);
@@ -1840,7 +1798,6 @@
                 notes: getCol('note', 'tasting', 'comment') || 'Imported via OnlyDrams CSV.'
               });
             }
-
             if (!importedBottles.length) throw new Error('No recognizable bottle rows found');
             appState.bottles = [...importedBottles, ...appState.bottles];
             appState.baselineTotalCount = Math.max(appState.baselineTotalCount, importedBottles.length);
@@ -1891,7 +1848,6 @@
       showToast('Restored default Whiskey Research Society archive.');
     }
 
-    // Initialize App on Load
     window.addEventListener('DOMContentLoaded', () => {
       renderVault();
       populateScorecardDropdowns();
