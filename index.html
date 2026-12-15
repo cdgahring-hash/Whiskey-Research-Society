@@ -236,16 +236,28 @@
       <!-- Search, Filters & Sort Controls -->
       <div class="bg-espresso border border-white/10 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="lg:col-span-2 relative">
-          <input type="text" id="vault-search" oninput="renderVault()" placeholder="Search bottle, distillery, mashbill, or notes..." class="w-full bg-charcoal border border-white/15 focus:border-bourbonLight rounded-xl pl-10 pr-4 py-2.5 text-sm text-cream placeholder-parchment/40 outline-none" />
+          <input type="text" id="vault-search" oninput="renderVault()" placeholder="Search bottle, distillery, cigar pairing, or notes..." class="w-full bg-charcoal border border-white/15 focus:border-bourbonLight rounded-xl pl-10 pr-4 py-2.5 text-sm text-cream placeholder-parchment/40 outline-none" />
           <svg class="w-4 h-4 text-parchment/50 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
         <select id="vault-filter-category" onchange="renderVault()" class="bg-charcoal border border-white/15 focus:border-bourbonLight rounded-xl px-3 py-2.5 text-sm text-cream outline-none">
           <option value="ALL">All Categories</option>
-          <option value="Kentucky Straight Bourbon">Kentucky Straight Bourbon</option>
-          <option value="Texas Straight Bourbon">Texas Straight Bourbon</option>
-          <option value="Wheated Bourbon">Wheated Bourbon</option>
-          <option value="Barrel Proof Bourbon">Barrel Proof Bourbon</option>
+          <option value="Bourbon Whiskey">Bourbon Whiskey</option>
           <option value="Rye Whiskey">Rye Whiskey</option>
+          <option value="Blended Whiskey">Blended Whiskey</option>
+          <option value="Tennessee Whiskey">Tennessee Whiskey</option>
+          <option value="Wheat Whiskey">Wheat Whiskey</option>
+          <option value="Single Malt Whiskey">Single Malt Whiskey</option>
+          <option value="Reposado Tequila">Reposado Tequila</option>
+          <option value="Anejo Tequila">Anejo Tequila</option>
+          <option value="Extra Anejo Tequila">Extra Anejo Tequila</option>
+          <option value="Blanco Tequila">Blanco Tequila</option>
+          <option value="Rum">Rum</option>
+          <option value="Ready To Drink Cocktail">Ready To Drink Cocktail</option>
+          <option value="Distilled Speciality Spirit Other">Distilled Speciality Spirit Other</option>
+          <option value="Flavored Whiskey">Flavored Whiskey</option>
+          <option value="American Light Whiskey">American Light Whiskey</option>
+          <option value="Single Grain Whiskey">Single Grain Whiskey</option>
+          <option value="American Whiskey">American Whiskey</option>
         </select>
         <select id="vault-filter-proof" onchange="renderVault()" class="bg-charcoal border border-white/15 focus:border-bourbonLight rounded-xl px-3 py-2.5 text-sm text-cream outline-none">
           <option value="ALL">All Proofs &amp; Tiers</option>
@@ -547,11 +559,23 @@
           <div>
             <label class="block text-xs text-parchment mb-1">Category</label>
             <select id="b-category" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight">
-              <option>Kentucky Straight Bourbon</option>
-              <option>Texas Straight Bourbon</option>
-              <option>Wheated Bourbon</option>
-              <option>Barrel Proof Bourbon</option>
-              <option>Rye Whiskey</option>
+              <option value="Bourbon Whiskey">Bourbon Whiskey</option>
+              <option value="Rye Whiskey">Rye Whiskey</option>
+              <option value="Blended Whiskey">Blended Whiskey</option>
+              <option value="Tennessee Whiskey">Tennessee Whiskey</option>
+              <option value="Wheat Whiskey">Wheat Whiskey</option>
+              <option value="Single Malt Whiskey">Single Malt Whiskey</option>
+              <option value="Reposado Tequila">Reposado Tequila</option>
+              <option value="Anejo Tequila">Anejo Tequila</option>
+              <option value="Extra Anejo Tequila">Extra Anejo Tequila</option>
+              <option value="Blanco Tequila">Blanco Tequila</option>
+              <option value="Rum">Rum</option>
+              <option value="Ready To Drink Cocktail">Ready To Drink Cocktail</option>
+              <option value="Distilled Speciality Spirit Other">Distilled Speciality Spirit Other</option>
+              <option value="Flavored Whiskey">Flavored Whiskey</option>
+              <option value="American Light Whiskey">American Light Whiskey</option>
+              <option value="Single Grain Whiskey">Single Grain Whiskey</option>
+              <option value="American Whiskey">American Whiskey</option>
             </select>
           </div>
         </div>
@@ -569,6 +593,10 @@
             <input type="number" id="b-fill" min="0" max="100" value="100" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
           </div>
         </div>
+        <div>
+          <label class="block text-xs text-parchment mb-1">Best Cigar Pairing</label>
+          <input type="text" id="b-cigar-pairing" placeholder="e.g., Perdomo 10th Anniversary Maduro, La Aroma de Cuba Mi Amor" class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
+        </div>
         <div class="flex items-center gap-2 pt-1">
           <input type="checkbox" id="b-unicorn" class="w-4 h-4 accent-amber-500 rounded" />
           <label for="b-unicorn" class="text-xs font-medium text-bourbonLight">Mark as Unicorn / Allocated Release</label>
@@ -580,6 +608,86 @@
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeAddBottleModal()" class="px-4 py-2 rounded-xl bg-charcoal text-parchment text-sm">Cancel</button>
           <button type="submit" class="px-5 py-2 rounded-xl bg-amberGold hover:bg-bourbonLight text-charcoal font-semibold text-sm">Save to Vault</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1B: EDIT BOTTLE IN VAULT -->
+  <!-- ========================================================= -->
+  <div id="edit-bottle-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-cream">Edit Vault Bottle</h3>
+          <p class="text-xs text-parchment/70">Update bottle details, cigar pairing, fill level, or tasting notes</p>
+        </div>
+        <button onclick="closeEditBottleModal()" class="text-parchment hover:text-cream text-2xl leading-none">&times;</button>
+      </div>
+      <form id="edit-bottle-form" onsubmit="saveEditedBottle(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-b-id" />
+        <div>
+          <label class="block text-xs text-parchment mb-1">Bottle Name *</label>
+          <input type="text" id="edit-b-name" required class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-parchment mb-1">Distillery *</label>
+            <input type="text" id="edit-b-distillery" required class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
+          </div>
+          <div>
+            <label class="block text-xs text-parchment mb-1">Category</label>
+            <select id="edit-b-category" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight">
+              <option value="Bourbon Whiskey">Bourbon Whiskey</option>
+              <option value="Rye Whiskey">Rye Whiskey</option>
+              <option value="Blended Whiskey">Blended Whiskey</option>
+              <option value="Tennessee Whiskey">Tennessee Whiskey</option>
+              <option value="Wheat Whiskey">Wheat Whiskey</option>
+              <option value="Single Malt Whiskey">Single Malt Whiskey</option>
+              <option value="Reposado Tequila">Reposado Tequila</option>
+              <option value="Anejo Tequila">Anejo Tequila</option>
+              <option value="Extra Anejo Tequila">Extra Anejo Tequila</option>
+              <option value="Blanco Tequila">Blanco Tequila</option>
+              <option value="Rum">Rum</option>
+              <option value="Ready To Drink Cocktail">Ready To Drink Cocktail</option>
+              <option value="Distilled Speciality Spirit Other">Distilled Speciality Spirit Other</option>
+              <option value="Flavored Whiskey">Flavored Whiskey</option>
+              <option value="American Light Whiskey">American Light Whiskey</option>
+              <option value="Single Grain Whiskey">Single Grain Whiskey</option>
+              <option value="American Whiskey">American Whiskey</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-parchment mb-1">Proof *</label>
+            <input type="number" step="0.1" id="edit-b-proof" required class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
+          </div>
+          <div>
+            <label class="block text-xs text-parchment mb-1">Age Statement</label>
+            <input type="text" id="edit-b-age" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
+          </div>
+          <div>
+            <label class="block text-xs text-parchment mb-1">Fill Level (%)</label>
+            <input type="number" id="edit-b-fill" min="0" max="100" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-parchment mb-1">Best Cigar Pairing</label>
+          <input type="text" id="edit-b-cigar-pairing" placeholder="e.g., Perdomo 10th Anniversary Maduro, AJ Fernandez New World" class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream placeholder-parchment/40 outline-none focus:border-bourbonLight" />
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="edit-b-unicorn" class="w-4 h-4 accent-amber-500 rounded" />
+          <label for="edit-b-unicorn" class="text-xs font-medium text-bourbonLight">Mark as Unicorn / Allocated Release</label>
+        </div>
+        <div>
+          <label class="block text-xs text-parchment mb-1">Tasting Notes &amp; Batch Info</label>
+          <textarea id="edit-b-notes" rows="3" class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream outline-none focus:border-bourbonLight"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditBottleModal()" class="px-4 py-2 rounded-xl bg-charcoal text-parchment text-sm">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amberGold hover:bg-bourbonLight text-charcoal font-semibold text-sm">Save Changes</button>
         </div>
       </form>
     </div>
@@ -737,18 +845,18 @@
     const DEFAULT_STATE = {
       baselineTotalCount: 374,
       bottles: [
-        { id: 'b-1', name: 'Garrison Brothers Cowboy Bourbon', distillery: 'Garrison Brothers Distillery', category: 'Texas Straight Bourbon', proof: 140.2, age: '8 Years', fillLevel: 85, unicorn: true, notes: 'Hazmat Texas powerhouse. Dense molasses, espresso beans, mesquite smoke, dark cacao, and blazing brown sugar finish.' },
-        { id: 'b-2', name: 'George T. Stagg (BTAC)', distillery: 'Buffalo Trace Distillery', category: 'Barrel Proof Bourbon', proof: 135.0, age: '15 Years', fillLevel: 70, unicorn: true, notes: 'Uncut and unfiltered Antique Collection icon. Dark cherry cola, pipe tobacco, seasoned leather, and endless spiced oak.' },
-        { id: 'b-3', name: 'Pappy Van Winkle Family Reserve 15 Year', distillery: 'Old Rip Van Winkle / Buffalo Trace', category: 'Wheated Bourbon', proof: 107.0, age: '15 Years', fillLevel: 65, unicorn: true, notes: 'Velvety wheated masterpiece. Caramelized figs, vanilla bean custard, antique oak, and zero harshness.' },
-        { id: 'b-4', name: "Blanton's Single Barrel", distillery: 'Buffalo Trace Distillery', category: 'Kentucky Straight Bourbon', proof: 93.0, age: 'NAS (6-8 Yrs)', fillLevel: 90, unicorn: false, notes: 'Classic Mashbill #2 balance. Honeyed citrus peel, nutmeg, burnt caramel, and crisp vanilla.' },
-        { id: 'b-5', name: 'Wild Turkey 101 12-Year Distiller’s Reserve', distillery: 'Wild Turkey Distilling Co.', category: 'Kentucky Straight Bourbon', proof: 101.0, age: '12 Years', fillLevel: 80, unicorn: true, notes: 'Export gem packed with dusty Turkey funk, baking spices, roasted pecans, and rich caramelized oak.' },
-        { id: 'b-6', name: 'Colonel E.H. Taylor Barrel Proof', distillery: 'Buffalo Trace Distillery', category: 'Barrel Proof Bourbon', proof: 129.0, age: 'NAS', fillLevel: 75, unicorn: true, notes: 'Bold butterscotch, dried apricot, toasted rye spice, and deep charred barrel sweetness.' },
-        { id: 'b-7', name: 'Weller Full Proof', distillery: 'Buffalo Trace Distillery', category: 'Wheated Bourbon', proof: 114.0, age: 'NAS', fillLevel: 85, unicorn: true, notes: 'Non-chill filtered wheated bourbon. Dark berries, vanilla frosting, crème brûlée, and warm oak.' },
-        { id: 'b-8', name: "Russell's Reserve 13 Year", distillery: 'Wild Turkey Distilling Co.', category: 'Barrel Proof Bourbon', proof: 114.8, age: '13 Years', fillLevel: 60, unicorn: true, notes: 'Eddie Russell benchmark. Black cherry, cinnamon bark, toasted marshmallow, and rich leather.' },
-        { id: 'b-9', name: "Michter's 10 Year Single Barrel Bourbon", distillery: "Michter's Distillery", category: 'Kentucky Straight Bourbon', proof: 94.4, age: '10 Years', fillLevel: 95, unicorn: true, notes: 'Drinks far richer than its proof. Maple syrup, roasted chestnuts, orange marmalade, and char.' },
-        { id: 'b-10', name: 'Elijah Craig Barrel Proof (Batch C923)', distillery: 'Heaven Hill Distillery', category: 'Barrel Proof Bourbon', proof: 133.0, age: '13 Years, 7 Months', fillLevel: 80, unicorn: false, notes: 'Legendary 13+ year Heaven Hill batch. Viscous dark fudge, caramelized brown sugar, and sweet tobacco.' },
-        { id: 'b-11', name: 'Old Forester 1920 Prohibition Style', distillery: 'Old Forester Distilling Co.', category: 'Kentucky Straight Bourbon', proof: 115.0, age: 'NAS', fillLevel: 90, unicorn: false, notes: 'Reliable shelf staple. Chocolate-covered cherries, graham cracker, and lively spice.' },
-        { id: 'b-12', name: 'Rare Breed Barrel Proof', distillery: 'Wild Turkey Distilling Co.', category: 'Barrel Proof Bourbon', proof: 116.8, age: '6, 8 & 12 Yr Blend', fillLevel: 100, unicorn: false, notes: 'Unbeatable daily barrel proof value. Sweet corn, orange zest, peppercorn, and toasted vanilla.' }
+        { id: 'b-1', name: 'Garrison Brothers Cowboy Bourbon', distillery: 'Garrison Brothers Distillery', category: 'Bourbon Whiskey', proof: 140.2, age: '8 Years', fillLevel: 85, unicorn: true, cigarPairing: 'Perdomo 10th Anniversary Maduro', notes: 'Hazmat Texas powerhouse. Dense molasses, espresso beans, mesquite smoke, dark cacao, and blazing brown sugar finish.' },
+        { id: 'b-2', name: 'George T. Stagg (BTAC)', distillery: 'Buffalo Trace Distillery', category: 'Bourbon Whiskey', proof: 135.0, age: '15 Years', fillLevel: 70, unicorn: true, cigarPairing: 'La Aroma de Cuba Mi Amor', notes: 'Uncut and unfiltered Antique Collection icon. Dark cherry cola, pipe tobacco, seasoned leather, and endless spiced oak.' },
+        { id: 'b-3', name: 'Pappy Van Winkle Family Reserve 15 Year', distillery: 'Old Rip Van Winkle / Buffalo Trace', category: 'Bourbon Whiskey', proof: 107.0, age: '15 Years', fillLevel: 65, unicorn: true, cigarPairing: 'AJ Fernandez New World Cameroon', notes: 'Velvety wheated masterpiece. Caramelized figs, vanilla bean custard, antique oak, and zero harshness.' },
+        { id: 'b-4', name: "Blanton's Single Barrel", distillery: 'Buffalo Trace Distillery', category: 'Bourbon Whiskey', proof: 93.0, age: 'NAS (6-8 Yrs)', fillLevel: 90, unicorn: false, cigarPairing: 'La Aroma de Cuba Reserva', notes: 'Classic Mashbill #2 balance. Honeyed citrus peel, nutmeg, burnt caramel, and crisp vanilla.' },
+        { id: 'b-5', name: 'Wild Turkey 101 12-Year Distiller’s Reserve', distillery: 'Wild Turkey Distilling Co.', category: 'Bourbon Whiskey', proof: 101.0, age: '12 Years', fillLevel: 80, unicorn: true, cigarPairing: 'Perdomo Champagne 10th Anniversary', notes: 'Export gem packed with dusty Turkey funk, baking spices, roasted pecans, and rich caramelized oak.' },
+        { id: 'b-6', name: 'Colonel E.H. Taylor Barrel Proof', distillery: 'Buffalo Trace Distillery', category: 'Bourbon Whiskey', proof: 129.0, age: 'NAS', fillLevel: 75, unicorn: true, cigarPairing: 'AJ Fernandez Enclave Broadleaf', notes: 'Bold butterscotch, dried apricot, toasted rye spice, and deep charred barrel sweetness.' },
+        { id: 'b-7', name: 'Weller Full Proof', distillery: 'Buffalo Trace Distillery', category: 'Bourbon Whiskey', proof: 114.0, age: 'NAS', fillLevel: 85, unicorn: true, cigarPairing: 'La Aroma de Cuba Noblesse', notes: 'Non-chill filtered wheated bourbon. Dark berries, vanilla frosting, crème brûlée, and warm oak.' },
+        { id: 'b-8', name: "Russell's Reserve 13 Year", distillery: 'Wild Turkey Distilling Co.', category: 'Bourbon Whiskey', proof: 114.8, age: '13 Years', fillLevel: 60, unicorn: true, cigarPairing: 'Perdomo Double Aged 12 Year Vintage Sun Grown', notes: 'Eddie Russell benchmark. Black cherry, cinnamon bark, toasted marshmallow, and rich leather.' },
+        { id: 'b-9', name: "Michter's 10 Year Single Barrel Bourbon", distillery: "Michter's Distillery", category: 'Bourbon Whiskey', proof: 94.4, age: '10 Years', fillLevel: 95, unicorn: true, cigarPairing: 'La Aroma de Cuba Edicion Especial', notes: 'Drinks far richer than its proof. Maple syrup, roasted chestnuts, orange marmalade, and char.' },
+        { id: 'b-10', name: 'Elijah Craig Barrel Proof (Batch C923)', distillery: 'Heaven Hill Distillery', category: 'Bourbon Whiskey', proof: 133.0, age: '13 Years, 7 Months', fillLevel: 80, unicorn: false, cigarPairing: 'Perdomo Reserve 10th Anniversary Maduro', notes: 'Legendary 13+ year Heaven Hill batch. Viscous dark fudge, caramelized brown sugar, and sweet tobacco.' },
+        { id: 'b-11', name: 'Old Forester 1920 Prohibition Style', distillery: 'Old Forester Distilling Co.', category: 'Bourbon Whiskey', proof: 115.0, age: 'NAS', fillLevel: 90, unicorn: false, cigarPairing: 'AJ Fernandez Bella Artes Maduro', notes: 'Reliable shelf staple. Chocolate-covered cherries, graham cracker, and lively spice.' },
+        { id: 'b-12', name: 'Rare Breed Barrel Proof', distillery: 'Wild Turkey Distilling Co.', category: 'Bourbon Whiskey', proof: 116.8, age: '6, 8 & 12 Yr Blend', fillLevel: 100, unicorn: false, cigarPairing: 'La Aroma de Cuba Mi Amor', notes: 'Unbeatable daily barrel proof value. Sweet corn, orange zest, peppercorn, and toasted vanilla.' }
       ],
       scores: [
         { id: 'sc-1', member: 'Curtis', bottleId: 'b-1', bottleName: 'Garrison Brothers Cowboy Bourbon', mode: 'Blind Flight', nose: 19, palate: 29, finish: 24, complexity: 14, value: 8, total: 94, sessionTag: 'Blind Flight', pairingNote: 'Perdomo Reserve 10th Anniversary Maduro', notes: 'Unmistakable Texas richness. Coats the glass like motor oil—dark espresso, burnt brown sugar, and mesquite char.', date: 'Dec 10, 2026' },
@@ -910,6 +1018,7 @@
           b.name.toLowerCase().includes(query) ||
           b.distillery.toLowerCase().includes(query) ||
           b.category.toLowerCase().includes(query) ||
+          (b.cigarPairing && b.cigarPairing.toLowerCase().includes(query)) ||
           (b.notes && b.notes.toLowerCase().includes(query));
         const matchesCategory = category === 'ALL' || b.category === category;
         let matchesProof = true;
@@ -947,6 +1056,7 @@
         const isHazmat = Number(b.proof) >= 130;
         const fill = Math.max(0, Math.min(100, Number(b.fillLevel ?? 100)));
         const avgScore = getBottleAverageScore(b.id);
+        const pairingText = (b.cigarPairing || '').trim();
         return `
           <article onclick="openBottleDetail('${b.id}')" class="group tasting-card-flair bg-espresso hover:bg-walnut/90 border ${b.unicorn ? 'border-amberGold/40' : 'border-white/10'} hover:border-bourbonLight/60 rounded-2xl p-5 cursor-pointer flex flex-col justify-between">
             <div>
@@ -981,7 +1091,14 @@
                 ` : ''}
               </div>
 
-              <p class="text-xs text-parchment/80 mt-3.5 line-clamp-2 leading-relaxed">
+              ${pairingText ? `
+                <div class="mt-3 px-3 py-1.5 rounded-xl bg-charcoal/80 border border-amberGold/20 text-xs flex items-center gap-1.5">
+                  <span class="text-[10px] uppercase tracking-wider font-semibold text-bourbonLight shrink-0">Cigar Pairing:</span>
+                  <span class="text-cream truncate">${escapeHTML(pairingText)}</span>
+                </div>
+              ` : ''}
+
+              <p class="text-xs text-parchment/80 mt-3 line-clamp-2 leading-relaxed">
                 ${escapeHTML(b.notes || 'Click to inspect bottle details and log tasting notes.')}
               </p>
             </div>
@@ -1024,15 +1141,86 @@
         proof: parseFloat(document.getElementById('b-proof').value) || 100,
         age: document.getElementById('b-age').value.trim() || 'NAS',
         fillLevel: parseInt(document.getElementById('b-fill').value, 10) || 100,
+        cigarPairing: document.getElementById('b-cigar-pairing').value.trim(),
         unicorn: document.getElementById('b-unicorn').checked,
         notes: document.getElementById('b-notes').value.trim()
       };
       appState.bottles.unshift(newBottle);
       saveState();
       renderVault();
+      populateScorecardDropdowns();
       closeAddBottleModal();
       e.target.reset();
       showToast(`Added "${newBottle.name}" to the Vault.`);
+    }
+
+    // Edit Bottle Modal Controls
+    function openEditBottleModal(bottleId) {
+      const bottle = appState.bottles.find((b) => b.id === bottleId);
+      if (!bottle) return;
+
+      closeBottleDetail();
+      document.getElementById('edit-b-id').value = bottle.id;
+      document.getElementById('edit-b-name').value = bottle.name || '';
+      document.getElementById('edit-b-distillery').value = bottle.distillery || '';
+
+      const catSel = document.getElementById('edit-b-category');
+      if (bottle.category && !Array.from(catSel.options).some((opt) => opt.value === bottle.category)) {
+        const customOpt = document.createElement('option');
+        customOpt.value = bottle.category;
+        customOpt.textContent = bottle.category;
+        catSel.appendChild(customOpt);
+      }
+      catSel.value = bottle.category || 'Bourbon Whiskey';
+
+      document.getElementById('edit-b-proof').value = Number(bottle.proof ?? 100);
+      document.getElementById('edit-b-age').value = bottle.age || '';
+      document.getElementById('edit-b-fill').value = Math.max(0, Math.min(100, Number(bottle.fillLevel ?? 100)));
+      document.getElementById('edit-b-cigar-pairing').value = bottle.cigarPairing || '';
+      document.getElementById('edit-b-unicorn').checked = Boolean(bottle.unicorn);
+      document.getElementById('edit-b-notes').value = bottle.notes || '';
+
+      document.getElementById('edit-bottle-modal').classList.remove('hidden');
+    }
+
+    function closeEditBottleModal() {
+      document.getElementById('edit-bottle-modal').classList.add('hidden');
+    }
+
+    function saveEditedBottle(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-b-id').value;
+      const idx = appState.bottles.findIndex((b) => b.id === id);
+      if (idx === -1) return;
+
+      const updatedName = document.getElementById('edit-b-name').value.trim();
+      const parsedFill = parseInt(document.getElementById('edit-b-fill').value, 10);
+
+      appState.bottles[idx] = {
+        ...appState.bottles[idx],
+        name: updatedName,
+        distillery: document.getElementById('edit-b-distillery').value.trim(),
+        category: document.getElementById('edit-b-category').value,
+        proof: parseFloat(document.getElementById('edit-b-proof').value) || 100,
+        age: document.getElementById('edit-b-age').value.trim() || 'NAS',
+        fillLevel: Number.isFinite(parsedFill) ? Math.max(0, Math.min(100, parsedFill)) : 100,
+        cigarPairing: document.getElementById('edit-b-cigar-pairing').value.trim(),
+        unicorn: document.getElementById('edit-b-unicorn').checked,
+        notes: document.getElementById('edit-b-notes').value.trim()
+      };
+
+      appState.scores.forEach((sc) => {
+        if (sc.bottleId === id) {
+          sc.bottleName = updatedName;
+        }
+      });
+
+      saveState();
+      renderVault();
+      populateScorecardDropdowns();
+      renderScorecards();
+      closeEditBottleModal();
+      showToast(`Updated "${updatedName}" in the Vault.`);
     }
 
     // Bottle Detail & Live Fill-Level Slider Modal
@@ -1071,6 +1259,14 @@
           </div>
         </div>
 
+        <div class="bg-charcoal/80 rounded-xl p-3.5 border border-amberGold/20 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider font-semibold text-bourbonLight">Best Cigar Pairing</div>
+            <div class="text-sm font-medium text-cream mt-0.5">${escapeHTML(bottle.cigarPairing || 'No cigar pairing logged yet')}</div>
+          </div>
+          <button type="button" onclick="openEditBottleModal('${bottle.id}')" class="px-2.5 py-1 rounded-lg bg-espresso hover:bg-walnut border border-white/15 text-xs text-parchment hover:text-cream transition shrink-0">Edit Pairing</button>
+        </div>
+
         <div class="bg-charcoal/80 rounded-xl p-4 border border-white/10 space-y-2">
           <div class="flex justify-between text-xs">
             <span class="font-medium text-cream">Adjust Remaining Fill Level</span>
@@ -1105,10 +1301,11 @@
           </div>
         ` : ''}
 
-        <div class="flex justify-between items-center pt-2 border-t border-white/10">
+        <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-white/10">
           <button onclick="deleteBottle('${bottle.id}')" class="text-xs text-red-400 hover:text-red-300">Remove Bottle</button>
-          <div class="flex gap-2">
-            <button onclick="scoreThisBottle('${bottle.id}')" class="px-4 py-2 rounded-xl bg-walnut hover:bg-amberGold/20 border border-amberGold/30 text-bourbonLight text-xs font-semibold">Score Pour</button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openEditBottleModal('${bottle.id}')" class="px-3.5 py-2 rounded-xl bg-charcoal hover:bg-walnut border border-white/15 text-cream text-xs font-semibold">Edit Bottle</button>
+            <button onclick="scoreThisBottle('${bottle.id}')" class="px-3.5 py-2 rounded-xl bg-walnut hover:bg-amberGold/20 border border-amberGold/30 text-bourbonLight text-xs font-semibold">Score Pour</button>
             <button onclick="closeBottleDetail()" class="px-4 py-2 rounded-xl bg-amberGold text-charcoal text-xs font-bold">Done</button>
           </div>
         </div>
@@ -1150,6 +1347,7 @@
       saveState();
       closeBottleDetail();
       renderVault();
+      populateScorecardDropdowns();
       showToast('Bottle removed from catalog.');
     }
 
@@ -1628,233 +1826,4 @@
       renderEvents();
     }
 
-    function setEventBottle(eventId, memberName, bottleName) {
-      const ev = appState.events.find((e) => e.id === eventId);
-      if (!ev) return;
-      if (!ev.rsvps[memberName]) ev.rsvps[memberName] = { status: 'Going', bottle: 'TBD' };
-      ev.rsvps[memberName].bottle = bottleName;
-      saveState();
-      showToast(`Assigned ${bottleName} to ${memberName}.`);
-    }
-
-    function openAddEventModal() {
-      document.getElementById('add-event-modal').classList.remove('hidden');
-    }
-    function closeAddEventModal() {
-      document.getElementById('add-event-modal').classList.add('hidden');
-    }
-    function saveNewEvent(e) {
-      e.preventDefault();
-      const rsvps = {};
-      appState.members.forEach((m) => {
-        rsvps[m.name] = { status: m.name === 'Curtis' ? 'Going' : 'Maybe', bottle: 'TBD' };
-      });
-      appState.events.unshift({
-        id: 'ev-' + Date.now(),
-        title: document.getElementById('ev-title').value.trim(),
-        date: document.getElementById('ev-date').value.trim(),
-        location: document.getElementById('ev-location').value.trim() || "Curtis's Barrel Room",
-        theme: document.getElementById('ev-theme').value.trim(),
-        rsvps
-      });
-      saveState();
-      renderEvents();
-      closeAddEventModal();
-      e.target.reset();
-      showToast('New tasting night added to schedule.');
-    }
-
-    // =========================================================
-    // DATA, BACKUP & ONLYDRAMS CSV/JSON IMPORT-EXPORT
-    // =========================================================
-    function updateBaselineCount(val) {
-      const num = parseInt(val, 10);
-      if (num > 0) {
-        appState.baselineTotalCount = num;
-        saveState();
-        updateVaultStats();
-        showToast(`Updated OnlyDrams total vault count to ${num}.`);
-      }
-    }
-
-    function exportFullJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      triggerDownload(blob, `whiskey-research-society-backup-${new Date().toISOString().slice(0, 10)}.json`);
-      showToast('Exported complete JSON backup.');
-    }
-
-    function exportVaultCSV() {
-      const headers = ['Name', 'Distillery', 'Category', 'Proof', 'Age', 'FillLevel', 'Unicorn', 'Notes'];
-      const rows = appState.bottles.map((b) => [
-        csvSafe(b.name),
-        csvSafe(b.distillery),
-        csvSafe(b.category),
-        b.proof,
-        csvSafe(b.age),
-        b.fillLevel,
-        b.unicorn ? 'Yes' : 'No',
-        csvSafe(b.notes)
-      ]);
-      const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      triggerDownload(new Blob([csv], { type: 'text/csv' }), `onlydrams-vault-export-${new Date().toISOString().slice(0, 10)}.csv`);
-      showToast('Exported Bottle Vault CSV.');
-    }
-
-    function exportScoresCSV() {
-      const headers = ['Date', 'Member', 'Bottle', 'Mode', 'SessionTag', 'PairingNote', 'Nose', 'Palate', 'Finish', 'Complexity', 'Value', 'Total', 'Notes'];
-      const rows = appState.scores.map((s) => [
-        csvSafe(s.date),
-        csvSafe(s.member),
-        csvSafe(s.bottleName),
-        csvSafe(s.mode),
-        csvSafe(s.sessionTag || ''),
-        csvSafe(s.pairingNote || ''),
-        s.nose,
-        s.palate,
-        s.finish,
-        s.complexity,
-        s.value,
-        s.total,
-        csvSafe(s.notes)
-      ]);
-      const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-      triggerDownload(new Blob([csv], { type: 'text/csv' }), `wrs-tasting-scores-${new Date().toISOString().slice(0, 10)}.csv`);
-      showToast('Exported Tasting Scores CSV.');
-    }
-
-    function csvSafe(val) {
-      const s = String(val ?? '').replace(/"/g, '""');
-      return `"${s}"`;
-    }
-
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    }
-
-    function handleOnlyDramsImport(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const text = e.target.result;
-        try {
-          if (file.name.endsWith('.json')) {
-            const parsed = JSON.parse(text);
-            if (parsed.bottles && Array.isArray(parsed.bottles)) {
-              appState = { ...DEFAULT_STATE, ...parsed };
-              saveState();
-              renderVault();
-              renderScorecards();
-              renderMembers();
-              renderEvents();
-              showToast(`Restored archive with ${appState.bottles.length} cataloged bottles.`);
-            } else if (Array.isArray(parsed)) {
-              const imported = parsed.map((item, idx) => ({
-                id: 'imp-' + Date.now() + '-' + idx,
-                name: item.name || item.Bottle || item.title || 'Imported Bottle',
-                distillery: item.distillery || item.Distillery || 'Unknown Distillery',
-                category: item.category || item.Type || 'Kentucky Straight Bourbon',
-                proof: parseFloat(item.proof || item.Proof) || 100,
-                age: item.age || item.Age || 'NAS',
-                fillLevel: parseInt(item.fillLevel || item.Fill || 100, 10),
-                unicorn: Boolean(item.unicorn || item.Unicorn),
-                notes: item.notes || item.Notes || 'Imported from OnlyDrams JSON.'
-              }));
-              appState.bottles = [...imported, ...appState.bottles];
-              appState.baselineTotalCount = Math.max(appState.baselineTotalCount, appState.bottles.length);
-              saveState();
-              renderVault();
-              showToast(`Imported ${imported.length} bottles from JSON.`);
-            }
-          } else {
-            const lines = text.split(/\r?\n/).filter((l) => l.trim());
-            if (lines.length < 2) throw new Error('CSV appears empty');
-            const headers = parseCSVLine(lines[0]).map((h) => h.toLowerCase());
-            const importedBottles = [];
-            for (let i = 1; i < lines.length; i++) {
-              const cols = parseCSVLine(lines[i]);
-              const getCol = (...keys) => {
-                const idx = headers.findIndex((h) => keys.some((k) => h.includes(k)));
-                return idx >= 0 ? cols[idx] : '';
-              };
-              const name = getCol('name', 'bottle', 'whiskey', 'title');
-              if (!name) continue;
-              importedBottles.push({
-                id: 'csv-' + Date.now() + '-' + i,
-                name,
-                distillery: getCol('distillery', 'producer', 'brand') || 'OnlyDrams Entry',
-                category: getCol('category', 'style', 'type') || 'Kentucky Straight Bourbon',
-                proof: parseFloat(getCol('proof', 'abv')) || 100,
-                age: getCol('age') || 'NAS',
-                fillLevel: parseInt(getCol('fill', 'level'), 10) || 100,
-                unicorn: /yes|true|unicorn|1/i.test(getCol('unicorn', 'allocated', 'rare')),
-                notes: getCol('note', 'tasting', 'comment') || 'Imported via OnlyDrams CSV.'
-              });
-            }
-            if (!importedBottles.length) throw new Error('No recognizable bottle rows found');
-            appState.bottles = [...importedBottles, ...appState.bottles];
-            appState.baselineTotalCount = Math.max(appState.baselineTotalCount, importedBottles.length);
-            saveState();
-            renderVault();
-            showToast(`Imported ${importedBottles.length} bottles from OnlyDrams CSV.`);
-          }
-        } catch (err) {
-          showToast(`Import error: ${err.message}`, 'error');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    function parseCSVLine(line) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            current += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (ch === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
-    }
-
-    function resetToDefaults() {
-      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
-      renderVault();
-      populateScorecardDropdowns();
-      renderScorecards();
-      renderMembers();
-      renderEvents();
-      showToast('Restored default Whiskey Research Society archive.');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderVault();
-      populateScorecardDropdowns();
-      renderScorecards();
-      renderMembers();
-      renderEvents();
-    });
-  </script>
-</body>
-</html>
+    function
