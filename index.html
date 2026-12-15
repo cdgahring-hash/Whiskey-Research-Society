@@ -152,7 +152,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
     <!-- ========================================================= -->
-    <!-- TAB 1: INTERACTIVE BOTTLE VAULT                           -->
+    <!-- TAB 1: INTERACTIVE BOTTLE VAULT -->
     <!-- ========================================================= -->
     <section id="view-vault" class="space-y-6">
       <!-- Vault Summary & Actions Banner -->
@@ -244,7 +244,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: TASTING SCORECARD TOOL                             -->
+    <!-- TAB 2: TASTING SCORECARD TOOL -->
     <!-- ========================================================= -->
     <section id="view-scorecard" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -356,7 +356,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: MEMBER ROSTER & EVENT RSVPS                        -->
+    <!-- TAB 3: MEMBER ROSTER & EVENT RSVPS -->
     <!-- ========================================================= -->
     <section id="view-members" class="hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -402,7 +402,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: DATA & BACKUP MANAGER                              -->
+    <!-- TAB 4: DATA & BACKUP MANAGER -->
     <!-- ========================================================= -->
     <section id="view-backup" class="hidden space-y-6">
       <div class="bg-espresso border border-amberGold/25 rounded-2xl p-6 shadow-xl">
@@ -477,7 +477,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: ADD BOTTLE TO VAULT                              -->
+  <!-- MODAL 1: ADD BOTTLE TO VAULT -->
   <!-- ========================================================= -->
   <div id="add-bottle-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
@@ -537,7 +537,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 2: BOTTLE DETAIL & FILL LEVEL INSPECTOR             -->
+  <!-- MODAL 2: BOTTLE DETAIL & FILL LEVEL INSPECTOR -->
   <!-- ========================================================= -->
   <div id="bottle-detail-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div id="bottle-detail-content" class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5">
@@ -546,7 +546,101 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- MODAL 3: SCHEDULE NEW TASTING EVENT                       -->
+  <!-- MODAL 2B: EDIT LOGGED SCORECARD -->
+  <!-- ========================================================= -->
+  <div id="edit-scorecard-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-espresso border border-amberGold/30 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-cream">Edit Scorecard</h3>
+          <p class="text-xs text-parchment/70">Update scores, format, bottle, or tasting notes</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div id="edit-live-total-score" class="text-2xl font-serif font-bold text-bourbonLight">88<span class="text-xs text-parchment/50 font-sans">/100</span></div>
+          <button onclick="closeEditScorecardModal()" class="text-parchment hover:text-cream text-2xl leading-none">&times;</button>
+        </div>
+      </div>
+
+      <form id="edit-scorecard-form" onsubmit="saveEditedScorecard(event)" class="space-y-3.5">
+        <input type="hidden" id="edit-sc-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-parchment mb-1">Taster / Member</label>
+            <select id="edit-sc-member" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-parchment mb-1">Tasting Format</label>
+            <select id="edit-sc-mode" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight">
+              <option value="Open Pour">Open Pour</option>
+              <option value="Blind Flight">Blind Flight</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-parchment mb-1">Bottle</label>
+          <select id="edit-sc-bottle" class="w-full bg-charcoal border border-white/15 rounded-xl px-3 py-2 text-sm text-cream outline-none focus:border-bourbonLight"></select>
+        </div>
+
+        <div class="space-y-3 bg-charcoal/75 p-4 rounded-xl border border-white/10">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-cream">Nose &amp; Aroma <span class="text-parchment/50">(Max 20)</span></span>
+              <span id="edit-val-nose" class="font-bold text-bourbonLight">0 / 20</span>
+            </div>
+            <input type="range" id="edit-slider-nose" min="0" max="20" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-cream">Palate &amp; Mouthfeel <span class="text-parchment/50">(Max 30)</span></span>
+              <span id="edit-val-palate" class="font-bold text-bourbonLight">0 / 30</span>
+            </div>
+            <input type="range" id="edit-slider-palate" min="0" max="30" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-cream">Finish &amp; Lingering Warmth <span class="text-parchment/50">(Max 25)</span></span>
+              <span id="edit-val-finish" class="font-bold text-bourbonLight">0 / 25</span>
+            </div>
+            <input type="range" id="edit-slider-finish" min="0" max="25" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-cream">Complexity &amp; Balance <span class="text-parchment/50">(Max 15)</span></span>
+              <span id="edit-val-complexity" class="font-bold text-bourbonLight">0 / 15</span>
+            </div>
+            <input type="range" id="edit-slider-complexity" min="0" max="15" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-medium text-cream">Value &amp; Drinkability <span class="text-parchment/50">(Max 10)</span></span>
+              <span id="edit-val-value" class="font-bold text-bourbonLight">0 / 10</span>
+            </div>
+            <input type="range" id="edit-slider-value" min="0" max="10" value="0" oninput="updateEditLiveScore()" class="w-full" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-parchment mb-1">Tasting Notes</label>
+          <textarea id="edit-sc-notes" rows="3" required class="w-full bg-charcoal border border-white/15 rounded-xl px-3.5 py-2 text-sm text-cream outline-none focus:border-bourbonLight"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditScorecardModal()" class="px-4 py-2 rounded-xl bg-charcoal text-parchment text-sm">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amberGold hover:bg-bourbonLight text-charcoal font-semibold text-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: SCHEDULE NEW TASTING EVENT -->
   <!-- ========================================================= -->
   <div id="add-event-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-espresso border border-amberGold/30 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
@@ -582,7 +676,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- APPLICATION JAVASCRIPT & STATE MANAGEMENT                 -->
+  <!-- APPLICATION JAVASCRIPT & STATE MANAGEMENT -->
   <!-- ========================================================= -->
   <script>
     const STORAGE_KEY = 'wrs_barrel_room_v1';
@@ -1105,8 +1199,11 @@
 
         <!-- Editable Tasting Notes -->
         <div>
-          <label class="block text-xs font-medium text-parchment mb-1">Vault Tasting Notes</label>
-          <textarea rows="3" onchange="updateBottleNotes('${bottle.id}', this.value)" class="w-full bg-charcoal border border-white/15 rounded-xl p-3 text-sm text-cream outline-none focus:border-bourbonLight">${escapeHTML(bottle.notes || '')}</textarea>
+          <div class="flex items-center justify-between mb-1">
+            <label for="detail-notes-textarea" class="block text-xs font-medium text-parchment">Vault Tasting Notes</label>
+            <button type="button" onclick="saveBottleNotesFromModal('${bottle.id}')" class="px-3 py-1 rounded-lg bg-amberGold/20 hover:bg-amberGold/35 border border-amberGold/40 text-bourbonLight text-xs font-semibold transition">Save Notes</button>
+          </div>
+          <textarea id="detail-notes-textarea" rows="3" onchange="updateBottleNotes('${bottle.id}', this.value)" class="w-full bg-charcoal border border-white/15 rounded-xl p-3 text-sm text-cream outline-none focus:border-bourbonLight">${escapeHTML(bottle.notes || '')}</textarea>
         </div>
 
         ${scores.length ? `
@@ -1160,6 +1257,107 @@
       saveState();
       renderVault();
       showToast('Vault bottle notes updated.');
+    }
+
+    function saveBottleNotesFromModal(bottleId) {
+      const textarea = document.getElementById('detail-notes-textarea');
+      if (!textarea) return;
+      updateBottleNotes(bottleId, textarea.value);
+    }
+
+    function openEditScorecardModal(scorecardId) {
+      const sc = appState.scores.find((item) => item.id === scorecardId);
+      if (!sc) return;
+
+      const memberSel = document.getElementById('edit-sc-member');
+      const memberNames = new Set(appState.members.map((m) => m.name));
+      if (sc.member && !memberNames.has(sc.member)) {
+        memberNames.add(sc.member);
+      }
+      memberSel.innerHTML = Array.from(memberNames)
+        .map((name) => `<option value="${escapeHTML(name)}" ${name === sc.member ? 'selected' : ''}>${escapeHTML(name)}</option>`)
+        .join('');
+
+      const bottleSel = document.getElementById('edit-sc-bottle');
+      const bottleOptions = appState.bottles
+        .map((b) => `<option value="${b.id}" ${b.id === sc.bottleId ? 'selected' : ''}>${escapeHTML(b.name)} (${Number(b.proof).toFixed(1)} pf)</option>`)
+        .join('');
+      const isMystery = sc.bottleId === 'blind-mystery' || !appState.bottles.some((b) => b.id === sc.bottleId);
+      bottleSel.innerHTML = `<option value="blind-mystery" ${isMystery ? 'selected' : ''}>Mystery Blind Pour (Unrevealed)</option>` + bottleOptions;
+
+      document.getElementById('edit-sc-id').value = sc.id;
+      document.getElementById('edit-sc-mode').value = sc.mode || 'Open Pour';
+      document.getElementById('edit-slider-nose').value = Number(sc.nose ?? 0);
+      document.getElementById('edit-slider-palate').value = Number(sc.palate ?? 0);
+      document.getElementById('edit-slider-finish').value = Number(sc.finish ?? 0);
+      document.getElementById('edit-slider-complexity').value = Number(sc.complexity ?? 0);
+      document.getElementById('edit-slider-value').value = Number(sc.value ?? 0);
+      document.getElementById('edit-sc-notes').value = sc.notes || '';
+
+      updateEditLiveScore();
+      document.getElementById('edit-scorecard-modal').classList.remove('hidden');
+    }
+
+    function closeEditScorecardModal() {
+      document.getElementById('edit-scorecard-modal').classList.add('hidden');
+    }
+
+    function updateEditLiveScore() {
+      const nose = Number(document.getElementById('edit-slider-nose').value);
+      const palate = Number(document.getElementById('edit-slider-palate').value);
+      const finish = Number(document.getElementById('edit-slider-finish').value);
+      const complexity = Number(document.getElementById('edit-slider-complexity').value);
+      const value = Number(document.getElementById('edit-slider-value').value);
+
+      document.getElementById('edit-val-nose').textContent = `${nose} / 20`;
+      document.getElementById('edit-val-palate').textContent = `${palate} / 30`;
+      document.getElementById('edit-val-finish').textContent = `${finish} / 25`;
+      document.getElementById('edit-val-complexity').textContent = `${complexity} / 15`;
+      document.getElementById('edit-val-value').textContent = `${value} / 10`;
+
+      const total = nose + palate + finish + complexity + value;
+      document.getElementById('edit-live-total-score').innerHTML = `${total}<span class="text-xs text-parchment/50 font-sans">/100</span>`;
+    }
+
+    function saveEditedScorecard(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-sc-id').value;
+      const idx = appState.scores.findIndex((item) => item.id === id);
+      if (idx === -1) return;
+
+      const existing = appState.scores[idx];
+      const bottleId = document.getElementById('edit-sc-bottle').value;
+      const bottleObj = appState.bottles.find((b) => b.id === bottleId);
+      const bottleName = bottleObj ? bottleObj.name : (bottleId === 'blind-mystery' ? 'Mystery Blind Pour' : existing.bottleName);
+
+      const nose = Number(document.getElementById('edit-slider-nose').value);
+      const palate = Number(document.getElementById('edit-slider-palate').value);
+      const finish = Number(document.getElementById('edit-slider-finish').value);
+      const complexity = Number(document.getElementById('edit-slider-complexity').value);
+      const value = Number(document.getElementById('edit-slider-value').value);
+      const total = nose + palate + finish + complexity + value;
+
+      appState.scores[idx] = {
+        ...existing,
+        member: document.getElementById('edit-sc-member').value,
+        mode: document.getElementById('edit-sc-mode').value,
+        bottleId,
+        bottleName,
+        nose,
+        palate,
+        finish,
+        complexity,
+        value,
+        total,
+        notes: document.getElementById('edit-sc-notes').value.trim(),
+        editedDate: new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
+      };
+
+      saveState();
+      renderScorecards();
+      renderVault();
+      closeEditScorecardModal();
+      showToast(`Updated scorecard for ${bottleName} (${total}/100).`);
     }
 
     function deleteBottle(bottleId) {
@@ -1298,9 +1496,12 @@
               </div>
               <h4 class="font-serif text-lg font-bold text-cream mt-1">${escapeHTML(s.bottleName)}</h4>
             </div>
-            <div class="px-3 py-1.5 rounded-xl bg-amberGold/15 border border-amberGold/40 text-right shrink-0">
-              <div class="text-xl font-serif font-bold text-bourbonLight leading-none">${s.total}</div>
-              <div class="text-[10px] text-parchment/70 uppercase">Points</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="openEditScorecardModal('${s.id}')" class="px-2.5 py-1 rounded-lg bg-charcoal hover:bg-walnut border border-white/15 text-xs font-medium text-bourbonLight transition">Edit</button>
+              <div class="px-3 py-1.5 rounded-xl bg-amberGold/15 border border-amberGold/40 text-right">
+                <div class="text-xl font-serif font-bold text-bourbonLight leading-none">${s.total}</div>
+                <div class="text-[10px] text-parchment/70 uppercase">Points</div>
+              </div>
             </div>
           </div>
 
